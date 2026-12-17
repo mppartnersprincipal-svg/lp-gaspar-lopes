@@ -14,3 +14,6 @@ Fotos - Loja/
 # Briefings do cliente (PDF) e pesquisa de palavras-chave: material interno, o repo é público
 *.pdf
 *palavras-chaves*.txt
+
+# Vale presente: projeto separado na Vercel. O endereço da página que cria os vales é secreto e este repo é público.
+Vale Presente/

@@ -56,6 +56,19 @@ Também: título da Coleção passou de "Peças que já saíram do atelier" para
 - Instagram: https://www.instagram.com/gasparlopess/ (footer + `sameAs`).
 - **Loja online (13/10/2026)**: https://loja.gasparlopesalfaiataria.com.br/ → ícone de sacola (pílula de vidro redonda `.btn--icon`) no header ao lado do WhatsApp, item "Loja online" no menu mobile e link no footer. Evento `store_click` {source, page} (main.js, gen-container, dashboard); tag `GA4 - store_click` + acionador `CE - store_click` criados à mão no GTM e testados em 13/10/2026. Item "Loja" no menu (desktop e mobile) leva à seção `#loja`. Prints da loja: `Fotos - Loja/` (fora do git e da Vercel; refazer com o browse headless em 2x/3x recusando o banner de cookies, depois `npm run images loja`).
 
+## Vale presente (no ar desde 17/12/2026, projeto separado)
+Vale-presente digital criado pela filha do Gaspar, em https://vale.gasparlopesalfaiataria.com.br. Aprovado pelo Pedro em 17/12/2026. Estado e pendências em `MEMORIA.md`.
+- **Segredo:** a página em que a loja cria os vales fica num endereço secreto (está no `vercel.json` do vale). Este repo é público: **nunca escrever esse endereço aqui, no `MEMORIA.md` nem em commit**. Por isso a pasta `Vale Presente/` é ignorada no git e na Vercel da LP.
+- **Código:** `Vale Presente/vale-presente-site/vale-presente-site/` (HTML/CSS/JS puro: `index.html` com formulário e vale, `intro.js` com a caixa e a música). Ver local: `node "Vale Presente/dev-server.mjs"` → http://localhost:4180.
+- **Publicar:** `vercel deploy --prod` de dentro dessa pasta (projeto Vercel `vale-presente-gaspar`). O código tem repo **privado** próprio, `mppartnersprincipal-svg/vale-presente-gaspar` (raiz = `Vale Presente/`); o push nele não publica. DNS no Registro.br: CNAME `vale`.
+- **Fluxo:** a loja preenche De, Para, peça e mensagem → link pelo WhatsApp → quem recebe vê a caixa de presente com a logo e o nome → toque abre a caixa → a música para e aparece o envelope → vale com botão de agendar.
+- **Peças do formulário:** constante `PIECES` no `index.html` (Camisa social, Calça, Terno, Costume, Colete, Camiseta Polo, Camiseta gola O).
+- **Visual:** preto com **cinza claro**, sem roxo (pedido do cliente). A versão lilás está em `Vale Presente/_versao-lilas-2026-12-17/`. A caixa é render do Blender; fontes em `Vale Presente/fonte-caixa/`.
+- **Música:** Valsa das Flores (Tchaikovsky), US Army Band, domínio público. Celulares bloqueiam som automático: ela começa no primeiro toque.
+- **Prévia no WhatsApp:** `og.jpg`; o `robots.txt` libera só os robôs de prévia e a página segue fora do Google. Ao trocar qualquer imagem, aumentar o `?v=` no `index.html` e no `intro.js`.
+- **LCP:** limite de 2,5 s (medido até 1,7 s em 4G lento simulado na versão atual). Só a caixa fechada carrega antes; as outras camadas e a música, depois.
+- **Limite conhecido:** não há banco, código, validade nem baixa. Os dados vão no próprio link, então a loja precisa anotar cada vale vendido e conferir na entrega.
+
 ## SEO / GEO (feito)
 Head completo (canonical, robots, OG absoluto, Twitter, preload LCP, theme-color), favicons do monograma GL, `site.webmanifest`, JSON-LD (`LocalBusiness+ClothingStore` + `WebSite` + `WebPage` speakable + `FAQPage`), `robots.txt` (libera GPTBot/ClaudeBot/PerplexityBot etc.), `sitemap.xml`, `llms.txt`.
 **04/09/2026 — otimização para as palavras-chave da campanha** (alfaiate / alfaiate goiania / alfaiataria / alfaiataria masculina online / alfaiataria antiga / alfaiataria em goiania / alfaiate preço): title e description com "Alfaiate em Goiânia", badge do hero, hero-sub, pilar 02, lead da vitrine, parágrafo em "Quem faz", marquee e 3 FAQs novas (preço sem valores, endereço real, alfaiataria tradicional) espelhadas no FAQPage JSON-LD e no llms.txt. Nada de dado inventado.

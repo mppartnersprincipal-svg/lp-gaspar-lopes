@@ -16,6 +16,7 @@ package-lock.json
 /.gitignore
 /README.md
 /CLAUDE.md
+/MEMORIA.md
 /DASHBOARD.md
 /PLANO-TERMOS-DE-PESQUISA.md
 /.env.example
@@ -25,3 +26,6 @@ package-lock.json
 
 # Pesquisa de palavras-chave (material interno)
 *palavras-chaves*.txt
+
+# Vale presente: tem projeto próprio na Vercel
+/Vale Presente/
